@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: Online Bus Tracking System
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/bustracking
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        # Updated to recommended MySQL dialect
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+    topic:
+      name: bus-location-updates
+    consumer:
+      group-id: bus-tracking-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+telegram:
+  bot:
+    username: Tracking109Bot
+    token: 8254589894:AAEbbnjiCLVX23E8m9q4kKMW0JRdlWivIYI
+
+server:
+  port: 8085
